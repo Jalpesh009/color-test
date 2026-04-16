@@ -1,0 +1,21 @@
+<div class="container">
+  <ng-container *ngIf="!isShowLoader">
+    <h2>
+      {{
+        isSubmitted ? "Thank you for playing!" : "What is your favorite color?"
+      }}
+    </h2>
+
+    <div class="controls" *ngIf="!isSubmitted && colorCombination">
+      <button (click)="updateInputOutputSheet(colorCombination.Color1)">
+        {{ colorCombination.Color1 }}
+      </button>
+
+      <button (click)="updateInputOutputSheet(colorCombination.Color2)">
+        {{ colorCombination.Color2 }}
+      </button>
+    </div>
+  </ng-container>
+
+  <div class="loader" *ngIf="isShowLoader"></div>
+</div>
